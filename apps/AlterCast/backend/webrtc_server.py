@@ -1,10 +1,10 @@
 """
-WebRTC signaling + media server for DeepFaceLive.
+WebRTC signaling + media server for AlterCast.
 
 Runs as a **separate process** spawned by CameraSourceWorker.
 Receives a browser camera feed via aiortc, decodes each frame,
 and writes it into a multiprocessing.shared_memory buffer that the main
-DeepFaceLive process reads in its tick loop.
+AlterCast process reads in its tick loop.
 
 Protocol
 --------
@@ -72,7 +72,7 @@ def _get_ssl_context():
 
         # Generate self-signed cert
         subject = issuer = x509.Name([
-            x509.NameAttribute(NameOID.COMMON_NAME, u'DeepFaceLive WebRTC'),
+            x509.NameAttribute(NameOID.COMMON_NAME, u'AlterCast WebRTC'),
         ])
         
         try:
@@ -277,7 +277,7 @@ class VideoReceiver:
                 fmt_code = 0
             else:
                 # Prefer fast YUV420p mode internally
-                yuv_mode = os.environ.get('DFL_WEBRTC_YUV_MODE', '1') == '1'
+                yuv_mode = os.environ.get('ALTERCAST_WEBRTC_YUV_MODE') or os.environ.get('DFL_WEBRTC_YUV_MODE', '1') == '1'
                 img, fmt_code = self._decoder.decode_frame(frame, yuv_mode=yuv_mode)
 
             self.current_res = f"{w}x{h}"
@@ -343,7 +343,7 @@ def _get_rtc_configuration():
         RTCIceServer(urls='stun:stun2.l.google.com:19302'),
     ]
     
-    turn_server = os.environ.get('DFL_TURN_SERVER') or os.environ.get('DFL_TURN_PUBLIC_HOST')
+    turn_server = os.environ.get('ALTERCAST_TURN_SERVER') or os.environ.get('DFL_TURN_SERVER') or os.environ.get('ALTERCAST_TURN_PUBLIC_HOST') or os.environ.get('DFL_TURN_PUBLIC_HOST')
     if turn_server:
         if not (turn_server.startswith('turn:') or turn_server.startswith('turns:')):
             turn_server = f"turns:{turn_server}:443?transport=tcp"
@@ -362,7 +362,7 @@ def _get_ice_servers_json():
         {"urls": ["stun:stun.l.google.com:19302", "stun:stun1.l.google.com:19302", "stun:stun2.l.google.com:19302"]}
     ]
     
-    turn_server = os.environ.get('DFL_TURN_SERVER') or os.environ.get('DFL_TURN_PUBLIC_HOST')
+    turn_server = os.environ.get('ALTERCAST_TURN_SERVER') or os.environ.get('DFL_TURN_SERVER') or os.environ.get('ALTERCAST_TURN_PUBLIC_HOST') or os.environ.get('DFL_TURN_PUBLIC_HOST')
     if turn_server:
         if not (turn_server.startswith('turn:') or turn_server.startswith('turns:')):
             turn_server = f"turns:{turn_server}:443?transport=tcp"

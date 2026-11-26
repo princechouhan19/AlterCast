@@ -1,4 +1,4 @@
-# DeepFaceLive Docker (Linux GPU / RunPod)
+# AlterCast Docker (Linux GPU / RunPod)
 
 CUDA 11.8 runtime image with GPU PyTorch and **onnxruntime-gpu**. Build context is the **repository root** (same layout as [`../macos`](../macos)).
 

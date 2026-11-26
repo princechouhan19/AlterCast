@@ -83,18 +83,18 @@ def _parse_int_env(name : str, default : int) -> int:
 
 
 def read_stream_env() -> StreamEnv:
-    bind_host = (os.environ.get('DFL_STREAM_BIND_HOST') or '0.0.0.0').strip() or '0.0.0.0'
-    ch = (os.environ.get('DFL_STREAM_CLIENT_HOST') or '').strip()
+    bind_host = (os.environ.get('ALTERCAST_STREAM_BIND_HOST') or os.environ.get('DFL_STREAM_BIND_HOST') or '0.0.0.0').strip() or '0.0.0.0'
+    ch = (os.environ.get('ALTERCAST_STREAM_CLIENT_HOST') or os.environ.get('DFL_STREAM_CLIENT_HOST') or '').strip()
     client_host = ch if ch else None
     ports = {
         # Default 18766: 1238/1234 often collide with other services or a second listener on RunPod.
-        _StreamProtocol.UDP: _parse_int_env('DFL_STREAM_PORT_UDP', 18766),
+        _StreamProtocol.UDP: _parse_int_env('ALTERCAST_STREAM_PORT_UDP', _parse_int_env('DFL_STREAM_PORT_UDP', 18766),
         # Default 8890: 8888 often conflicts with Jupyter on RunPod / cloud notebooks.
-        _StreamProtocol.SRT: _parse_int_env('DFL_STREAM_PORT_SRT', 8890),
-        _StreamProtocol.RTMP: _parse_int_env('DFL_STREAM_PORT_RTMP', 1935),
-        _StreamProtocol.RTSP: _parse_int_env('DFL_STREAM_PORT_RTSP', 8554),
+        _StreamProtocol.SRT: _parse_int_env('ALTERCAST_STREAM_PORT_SRT', _parse_int_env('DFL_STREAM_PORT_SRT', 8890),
+        _StreamProtocol.RTMP: _parse_int_env('ALTERCAST_STREAM_PORT_RTMP', _parse_int_env('DFL_STREAM_PORT_RTMP', 1935),
+        _StreamProtocol.RTSP: _parse_int_env('ALTERCAST_STREAM_PORT_RTSP', _parse_int_env('DFL_STREAM_PORT_RTSP', 8554),
     }
-    key = (os.environ.get('DFL_STREAM_PROTOCOL') or 'udp').strip().lower()
+    key = (os.environ.get('ALTERCAST_STREAM_PROTOCOL') or os.environ.get('DFL_STREAM_PROTOCOL') or 'udp').strip().lower()
     pmap = {'udp': _StreamProtocol.UDP, 'srt': _StreamProtocol.SRT, 'rtmp': _StreamProtocol.RTMP, 'rtsp': _StreamProtocol.RTSP}
     default_protocol = pmap.get(key, _StreamProtocol.UDP)
     return StreamEnv(bind_host, client_host, ports, default_protocol)
@@ -194,7 +194,7 @@ class CameraSourceWorker(BackendWorker):
         self._webrtc_proc = None
         self._webrtc_stop_event = None
         self._webrtc_last_seq = 0
-        self._webrtc_port = _parse_int_env('DFL_WEBRTC_PORT', 9090)
+        self._webrtc_port = _parse_int_env('ALTERCAST_WEBRTC_PORT', _parse_int_env('DFL_WEBRTC_PORT', 9090)
         lib_os.set_timer_resolution(4)
         self.start_profile_timing()
 
@@ -223,7 +223,7 @@ class CameraSourceWorker(BackendWorker):
         cs.stream_protocol.enable()
         cs.stream_protocol.set_choices(_StreamProtocol, _StreamProtocol_names, none_choice_name=None)
         # Non-empty DFL_STREAM_PROTOCOL overrides saved userdata (servers often set this per deploy).
-        raw_proto = os.environ.get('DFL_STREAM_PROTOCOL')
+        raw_proto = os.environ.get('ALTERCAST_STREAM_PROTOCOL') or os.environ.get('DFL_STREAM_PROTOCOL')
         if raw_proto is not None and len(str(raw_proto).strip()) > 0 and state.source_type == _SourceType.NETWORK_STREAM:
             pmap = {'udp': _StreamProtocol.UDP, 'srt': _StreamProtocol.SRT, 'rtmp': _StreamProtocol.RTMP, 'rtsp': _StreamProtocol.RTSP}
             pu = pmap.get(str(raw_proto).strip().lower())
@@ -809,9 +809,9 @@ class CameraSourceWorker(BackendWorker):
 
 
         # Determine the best friendly URL to display to the user
-        public_url = os.environ.get('DFL_WEBRTC_PUBLIC_URL')
+        public_url = os.environ.get('ALTERCAST_WEBRTC_PUBLIC_URL') or os.environ.get('DFL_WEBRTC_PUBLIC_URL')
         if not public_url:
-            public_host = os.environ.get('DFL_TURN_PUBLIC_HOST')
+            public_host = os.environ.get('ALTERCAST_TURN_PUBLIC_HOST') or os.environ.get('DFL_TURN_PUBLIC_HOST')
             if public_host:
                 public_url = f'https://{public_host}' if port in (443, 80) else f'https://{public_host}:{port}'
         
@@ -875,12 +875,12 @@ class CameraSourceWorker(BackendWorker):
         self._webrtc_last_seq = seq
         
         # Enforce configurable maximum resolution limits (prevent memory overflows)
-        max_w = int(os.environ.get('DFL_WEBRTC_MAX_WIDTH', 1920))
-        max_h = int(os.environ.get('DFL_WEBRTC_MAX_HEIGHT', 1080))
+        max_w = int(os.environ.get('ALTERCAST_WEBRTC_MAX_WIDTH', os.environ.get('DFL_WEBRTC_MAX_WIDTH', 1920))
+        max_h = int(os.environ.get('ALTERCAST_WEBRTC_MAX_HEIGHT', os.environ.get('DFL_WEBRTC_MAX_HEIGHT', 1080))
         if w > max_w or h > max_h:
             return None
 
-        # Decode YUV420P natively and extremely fast using OpenCV on DeepFaceLive's process
+        # Decode YUV420P natively and extremely fast using OpenCV on AlterCast's process
         if fmt_code == 1:
             import cv2
             frame = cv2.cvtColor(frame, cv2.COLOR_YUV2BGR_I420)

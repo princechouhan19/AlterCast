@@ -48,10 +48,10 @@ mkdir -p "$DATA_FOLDER"
 xhost +localhost 2>/dev/null || xhost + 127.0.0.1 2>/dev/null || xhost + 2>/dev/null || true
 
 if [[ "$SKIP_BUILD" -eq 0 ]]; then
-    docker build -f "$SCRIPT_DIR/Dockerfile" -t deepfacelive-linux "$REPO_ROOT"
+    docker build -f "$SCRIPT_DIR/Dockerfile" -t altercast-linux "$REPO_ROOT"
 else
-    if ! docker image inspect deepfacelive-linux &>/dev/null; then
-        printf "No image 'deepfacelive-linux'. Run without -s once.\n" >&2
+    if ! docker image inspect altercast-linux &>/dev/null; then
+        printf "No image 'altercast-linux'. Run without -s once.\n" >&2
         exit 1
     fi
 fi
@@ -63,7 +63,7 @@ if [[ "$P_IN" == "$P_OUT" ]]; then
     exit 1
 fi
 printf '\nStream output (MPEG-TS / UDP): host port %s → container %s (match Stream output in the app).\n' "$P_OUT" "$P_OUT"
-printf 'Network stream (UDP listen): host port %s → container %s (OBS / Larix → DeepFaceLive; match DFL_STREAM_PORT_UDP in the app).\n\n' "$P_IN" "$P_IN"
+printf 'Network stream (UDP listen): host port %s → container %s (OBS / Larix → AlterCast; match DFL_STREAM_PORT_UDP in the app).\n\n' "$P_IN" "$P_IN"
 
 DFL_DISP="${DFL_CONTAINER_DISPLAY:-${DISPLAY:-:0}}"
 printf "Using DISPLAY=%s (set DFL_CONTAINER_DISPLAY to override)\n" "$DFL_DISP"
@@ -79,4 +79,4 @@ docker run --ipc=host --gpus all \
     -v /tmp/.X11-unix:/tmp/.X11-unix \
     -v "$DATA_FOLDER:/data/" \
     $CAMERA_ARGS \
-    --rm -it deepfacelive-linux
+    --rm -it altercast-linux

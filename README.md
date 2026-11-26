@@ -2,7 +2,7 @@
 
 <tr><td colspan=2 align="center">
 
-![](doc/deepfacelive_intro.png)
+![](doc/altercast_intro.png)
 
 ![](doc/logo_onnx.png)![](doc/logo_directx.png)![](doc/logo_python.png)
 
@@ -259,7 +259,7 @@ You can swap your face from a webcam or the face in the video using your own sin
 
 ## Face Animator
 
-There is also a Face Animator module in DeepFaceLive app. You can control a static face picture using video or your own face from the camera. The quality is not the best, and requires fine face matching and tuning parameters for every face pair, but enough for funny videos and memes or real-time streaming at 25 fps using 35 TFLOPS GPU.
+There is also a Face Animator module in AlterCast app. You can control a static face picture using video or your own face from the camera. The quality is not the best, and requires fine face matching and tuning parameters for every face pair, but enough for funny videos and memes or real-time streaming at 25 fps using 35 TFLOPS GPU.
 
 <img src="doc/face_animator_example.gif"></img>
 

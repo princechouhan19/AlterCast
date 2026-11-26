@@ -31,18 +31,25 @@ def main():
     run_parser = subparsers.add_parser( "run", help="Run the application.")
     run_subparsers = run_parser.add_subparsers()
 
-    def run_DeepFaceLive(args):
+    def run_AlterCast(args):
         userdata_path = Path(args.userdata_dir)
         lib_appargs.set_arg_bool('NO_CUDA', args.no_cuda)
 
-        print('Running DeepFaceLive.')
-        from apps.DeepFaceLive.DeepFaceLiveApp import DeepFaceLiveApp
-        DeepFaceLiveApp(userdata_path=userdata_path).run()
+        print('Running AlterCast.')
+        from apps.AlterCast.AlterCastApp import AlterCastApp
+        AlterCastApp(userdata_path=userdata_path).run()
 
-    p = run_subparsers.add_parser('DeepFaceLive')
+    # AlterCast CLI command
+    p = run_subparsers.add_parser('AlterCast')
     p.add_argument('--userdata-dir', default=None, action=fixPathAction, help="Workspace directory.")
     p.add_argument('--no-cuda', action="store_true", default=False, help="Disable CUDA.")
-    p.set_defaults(func=run_DeepFaceLive)
+    p.set_defaults(func=run_AlterCast)
+
+    # Backward compatibility alias
+    p_dfl = run_subparsers.add_parser('DeepFaceLive')
+    p_dfl.add_argument('--userdata-dir', default=None, action=fixPathAction, help="Workspace directory.")
+    p_dfl.add_argument('--no-cuda', action="store_true", default=False, help="Disable CUDA.")
+    p_dfl.set_defaults(func=run_AlterCast)
 
     dev_parser = subparsers.add_parser("dev")
     dev_subparsers = dev_parser.add_subparsers()

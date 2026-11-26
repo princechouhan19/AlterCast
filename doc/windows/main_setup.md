@@ -34,7 +34,7 @@
 </td></tr>
 <tr><td colspan=2 align="center">
 
-### Run the program **_DeepFaceLive.bat_** file
+### Run the program **_AlterCast.bat_** file
 
 <img src="run_dfl_bat.jpg"></img>
 
@@ -90,7 +90,7 @@
 </td></tr>
 <tr><td colspan=2 align="center">
 
-### Now you see **_DeepFaceLive output_** window
+### Now you see **_AlterCast output_** window
 
 <img src="dflive_output.jpg"></img>
 
@@ -99,7 +99,7 @@
 
 ### You can play with various parameters of the modules to achieve the best performance and quality.
 
-<img src="deepfacelive_window.jpg"></img>
+<img src="altercast_window.jpg"></img>
 
 </td></tr>
 </table>

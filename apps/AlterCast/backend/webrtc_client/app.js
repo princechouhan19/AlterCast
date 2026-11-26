@@ -1,5 +1,5 @@
 /**
- * DeepFaceLive WebRTC Camera Streamer
+ * AlterCast WebRTC Camera Streamer
  *
  * Captures the browser camera via getUserMedia, establishes a WebRTC
  * peer connection to the Python signaling server, and streams video
@@ -426,7 +426,7 @@ async function startStreaming() {
   }
 
   btnStart.disabled = true;
-  setStatus('connecting', 'Connecting to DeepFaceLive…');
+  setStatus('connecting', 'Connecting to AlterCast…');
 
   try {
     pc = new RTCPeerConnection({
@@ -443,7 +443,7 @@ async function startStreaming() {
     pc.oniceconnectionstatechange = () => {
       const st = pc.iceConnectionState;
       if (st === 'connected' || st === 'completed') {
-        setStatus('connected', 'Streaming to DeepFaceLive');
+        setStatus('connected', 'Streaming to AlterCast');
         startStatsMonitoring();
       } else if (st === 'disconnected') {
         setStatus('error', 'Disconnected — retrying…');
@@ -542,7 +542,7 @@ async function reconnect() {
       pc.oniceconnectionstatechange = () => {
         const st = pc.iceConnectionState;
         if (st === 'connected' || st === 'completed') {
-          setStatus('connected', 'Streaming to DeepFaceLive');
+          setStatus('connected', 'Streaming to AlterCast');
           startStatsMonitoring();
         } else if (st === 'disconnected') {
           setStatus('error', 'Disconnected — retrying…');

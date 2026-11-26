@@ -1,6 +1,6 @@
 #!/bin/bash
 # ==============================================================================
-# DeepFaceLive - macOS Lima VM Startup Script
+# AlterCast - macOS Lima VM Startup Script
 # Professional, ultra-fast alternative to Docker on macOS using Lima VM.
 # ==============================================================================
 set -euo pipefail
@@ -50,7 +50,7 @@ fi
 
 # Generate the actual lima.yaml from the template with dynamic REPO_ROOT mapping
 TEMPLATE_FILE="${SCRIPT_DIR}/vm/lima.yaml.template"
-TARGET_YAML="${SCRIPT_DIR}/vm/deepfacelive.yaml"
+TARGET_YAML="${SCRIPT_DIR}/vm/altercast.yaml"
 
 if [[ ! -f "$TEMPLATE_FILE" ]]; then
     printf "\033[0;31mError: Template file not found at %s\033[0m\n" "$TEMPLATE_FILE" >&2
@@ -61,17 +61,17 @@ printf "Generating Lima VM configuration with repo root: %s...\n" "$REPO_ROOT"
 mkdir -p "$(dirname "$TARGET_YAML")"
 sed "s|REPO_ROOT_PLACEHOLDER|${REPO_ROOT}|g" "$TEMPLATE_FILE" > "$TARGET_YAML"
 
-# Check the current status of the deepfacelive VM
-VM_STATUS=$(limactl list deepfacelive --format '{{.Status}}' 2>/dev/null || echo "")
+# Check the current status of the altercast VM
+VM_STATUS=$(limactl list altercast --format '{{.Status}}' 2>/dev/null || echo "")
 
 if [[ -z "$VM_STATUS" ]]; then
-    printf "Instance 'deepfacelive' does not exist. Creating and starting VM (first run, this may take a few minutes)...\n"
+    printf "Instance 'altercast' does not exist. Creating and starting VM (first run, this may take a few minutes)...\n"
     limactl start --tty=false "$TARGET_YAML"
 elif [[ "$VM_STATUS" != "Running" ]]; then
-    printf "Lima VM 'deepfacelive' is currently %s. Starting it...\n" "$VM_STATUS"
-    limactl start deepfacelive
+    printf "Lima VM 'altercast' is currently %s. Starting it...\n" "$VM_STATUS"
+    limactl start altercast
 else
-    printf "Lima VM 'deepfacelive' is already running.\n"
+    printf "Lima VM 'altercast' is already running.\n"
 fi
 
 # Enable X11 network clients permission on the host for XQuartz
@@ -79,29 +79,29 @@ printf "Configuring host X11 server permissions (xhost)...\n"
 xhost +localhost 2>/dev/null || xhost + 127.0.0.1 2>/dev/null || xhost + 2>/dev/null || true
 
 # Map the host data directory to guest path
-# If data folder is inside the repo, map it to /work/DeepFaceLive/...
+# If data folder is inside the repo, map it to /work/AlterCast/...
 # If it's outside the repo (but in home directory), it has the identical path on guest
 abs_data_folder="$(cd "$(dirname "$DATA_FOLDER")" && pwd)/$(basename "$DATA_FOLDER")"
 DATA_FOLDER_GUEST="$abs_data_folder"
 
 if [[ "$abs_data_folder" == "$REPO_ROOT"* ]]; then
     suffix="${abs_data_folder#$REPO_ROOT}"
-    DATA_FOLDER_GUEST="/work/DeepFaceLive${suffix}"
+    DATA_FOLDER_GUEST="/work/AlterCast${suffix}"
 fi
 
 printf "Data directory guest path resolved to: %s\n" "$DATA_FOLDER_GUEST"
 
 # Provision Python virtual environment and dependencies if missing or forced
 VENV_EXISTS=1
-if ! limactl shell deepfacelive test -d /work/DeepFaceLive/.venv-lima &>/dev/null; then
+if ! limactl shell altercast test -d /work/AlterCast/.venv-lima &>/dev/null; then
     VENV_EXISTS=0
 fi
 
 if [[ "$VENV_EXISTS" -eq 0 || "$FORCE_INSTALL" -eq 1 ]]; then
     printf "Provisioning/updating virtual environment (.venv-lima) inside the guest VM...\n"
-    limactl shell deepfacelive bash -c "
+    limactl shell altercast bash -c "
       set -euo pipefail
-      cd /work/DeepFaceLive
+      cd /work/AlterCast
       if [ ! -d .venv-lima ]; then
           echo 'Creating python virtual environment...'
           python3 -m venv .venv-lima
@@ -119,14 +119,14 @@ X11_PORT=$(lsof -n -i -P | grep LISTEN | grep -E "X11|XQuartz" | grep -oE '600[0
 X11_DISP=$((X11_PORT - 6000))
 printf "Detected macOS X11 server on port %s (Display :%s)\n" "$X11_PORT" "$X11_DISP"
 
-# Launch DeepFaceLive inside the guest VM
-printf "\n\033[0;32mLaunching DeepFaceLive inside Lima VM (DISPLAY=host.lima.internal:%s)...\033[0m\n\n" "$X11_DISP"
+# Launch AlterCast inside the guest VM
+printf "\n\033[0;32mLaunching AlterCast inside Lima VM (DISPLAY=host.lima.internal:%s)...\033[0m\n\n" "$X11_DISP"
 
-limactl shell deepfacelive bash -c "
-  cd /work/DeepFaceLive
+limactl shell altercast bash -c "
+  cd /work/AlterCast
   source .venv-lima/bin/activate
   export DISPLAY=host.lima.internal:$X11_DISP
   # Re-enable QT xcb platform integration
   export QT_QPA_PLATFORM=xcb
-  python main.py run DeepFaceLive --userdata-dir '$DATA_FOLDER_GUEST' --no-cuda
+  python main.py run AlterCast --userdata-dir '$DATA_FOLDER_GUEST' --no-cuda
 "

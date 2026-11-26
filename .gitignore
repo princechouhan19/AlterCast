@@ -1,5 +1,5 @@
 # ==============================================================================
-# DeepFaceLive - Git Ignore Configuration
+# AlterCast - Git Ignore Configuration
 # Professional, robust, and clean configuration for cross-platform development
 # ==============================================================================
 
@@ -62,7 +62,7 @@ pip-selfcheck.json
 .settings/
 
 # ------------------------------------------------------------------------------
-# 5. DeepFaceLive & Machine Learning Specifics
+# 5. AlterCast & Machine Learning Specifics
 # ------------------------------------------------------------------------------
 # Runtime / User data directories (stores datasets, local videos, sessions)
 data/

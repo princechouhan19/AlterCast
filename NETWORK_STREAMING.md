@@ -1,12 +1,12 @@
-# DeepFaceLive Network Streaming Guide
+# AlterCast Network Streaming Guide
 
-This guide explains how to connect external video sources (like your smartphone or OBS Studio) to DeepFaceLive over your local network using various streaming protocols.
+This guide explains how to connect external video sources (like your smartphone or OBS Studio) to AlterCast over your local network using various streaming protocols.
 
 **Assumed Local IP Address for PC:** `192.168.3.229` *(Replace this with your actual local IP)*
 
-## Environment variables (DeepFaceLive)
+## Environment variables (AlterCast)
 
-When launching DeepFaceLive, you can set these variables so the **Network stream** tab builds listen and publisher URLs automatically (no manual URL pasting). Defaults match the quick reference table below. If **`DFL_STREAM_PROTOCOL`** is set to a **non-empty** value, it **overrides** the protocol saved in userdata on each start (useful on servers); leave it **unset** or **empty** to keep the saved UI protocol.
+When launching AlterCast, you can set these variables so the **Network stream** tab builds listen and publisher URLs automatically (no manual URL pasting). Defaults match the quick reference table below. If **`DFL_STREAM_PROTOCOL`** is set to a **non-empty** value, it **overrides** the protocol saved in userdata on each start (useful on servers); leave it **unset** or **empty** to keep the saved UI protocol.
 
 | Variable | Default | Purpose |
 | :--- | :--- | :--- |
@@ -28,12 +28,12 @@ export DFL_STREAM_PORT_SRT=8890
 export DFL_STREAM_PORT_RTMP=1935
 export DFL_STREAM_PORT_RTSP=8554
 export DFL_STREAM_PROTOCOL=srt
-python main.py run DeepFaceLive
+python main.py run AlterCast
 ```
 
 ## Quick Reference Table
 
-| Protocol | Latency | Quality/Stability | DeepFaceLive URL (PC) | Streaming Source URL (OBS/Phone) |
+| Protocol | Latency | Quality/Stability | AlterCast URL (PC) | Streaming Source URL (OBS/Phone) |
 | :--- | :--- | :--- | :--- | :--- |
 | **SRT** | **Instant** | **Highest** | `srt://0.0.0.0:8890?mode=listener` | `srt://192.168.3.229:8890` |
 | **UDP** | Instant | Low (Can glitch) | `udp://0.0.0.0:18766` | `udp://192.168.3.229:18766?pkt_size=1316` |
@@ -43,11 +43,11 @@ python main.py run DeepFaceLive
 
 ---
 
-## Recommended Setup: OBS Studio to DeepFaceLive (using SRT)
+## Recommended Setup: OBS Studio to AlterCast (using SRT)
 
 SRT (Secure Reliable Transport) is the professional standard. It provides the speed of UDP with the reliability of TCP.
 
-**1. Set up DeepFaceLive (The Listener):**
+**1. Set up AlterCast (The Listener):**
 1. Select **Network stream** as the Source type.
 2. Enter the Stream URL: `srt://0.0.0.0:8890?mode=listener` (or match `DFL_STREAM_PORT_SRT`).
 3. Click **Start**. The console will wait for a connection.
@@ -61,11 +61,11 @@ SRT (Secure Reliable Transport) is the professional standard. It provides the sp
 
 ---
 
-## Alternative: Smartphone to DeepFaceLive (using Larix Broadcaster)
+## Alternative: Smartphone to AlterCast (using Larix Broadcaster)
 
 If you want to use your phone's high-quality camera wirelessly:
 
-**1. Set up DeepFaceLive:**
+**1. Set up AlterCast:**
 1. Select **Network stream**.
 2. Enter the Stream URL: `srt://0.0.0.0:8890?mode=listener` (or RTMP/UDP depending on your preference).
 3. Click **Start**.
@@ -94,24 +94,24 @@ The **Stream output** panel sends MPEG-TS with FFmpeg to `udp://<address>:<port>
 
 3. **Firewall:** allow UDP on the chosen port on sender and receiver.
 
-For **inbound** network camera URLs into DeepFaceLive inside Docker, continue to use `DFL_STREAM_BIND_HOST`, `DFL_STREAM_PORT_*`, and `-p` on those listen ports as needed.
+For **inbound** network camera URLs into AlterCast inside Docker, continue to use `DFL_STREAM_BIND_HOST`, `DFL_STREAM_PORT_*`, and `-p` on those listen ports as needed.
 
 ---
 
 ## WebRTC (Browser Camera)
 
-Stream your **browser camera** directly to DeepFaceLive — no OBS, no mobile app, just open a URL. Uses WebRTC for ultra-low latency, peer-to-peer video.
+Stream your **browser camera** directly to AlterCast — no OBS, no mobile app, just open a URL. Uses WebRTC for ultra-low latency, peer-to-peer video.
 
 ### How It Works
 
 ```
-Browser (getUserMedia) ──WebRTC──▶ Python signaling server ──shared memory──▶ CameraSource (DeepFaceLive)
+Browser (getUserMedia) ──WebRTC──▶ Python signaling server ──shared memory──▶ CameraSource (AlterCast)
 ```
 
 The WebRTC server is a lightweight Python process (`aiortc` + `aiohttp`) that:
 1. Serves a camera-capture web app at `http://localhost:9090`
 2. Handles WebRTC SDP signaling via `POST /offer`
-3. Decodes incoming video frames and passes them to DeepFaceLive through zero-copy shared memory
+3. Decodes incoming video frames and passes them to AlterCast through zero-copy shared memory
 
 ### Environment Variable
 
@@ -121,7 +121,7 @@ The WebRTC server is a lightweight Python process (`aiortc` + `aiohttp`) that:
 
 ### Setup Steps
 
-**1. In DeepFaceLive:**
+**1. In AlterCast:**
 1. Open the **Camera source** module.
 2. Click the **WebRTC** tab.
 3. Click **Start**. The webapp URL will appear (e.g. `http://localhost:9090`).
@@ -132,7 +132,7 @@ The WebRTC server is a lightweight Python process (`aiortc` + `aiohttp`) that:
 3. Select your camera and resolution.
 4. Click **Start Streaming**.
 
-Frames will appear in DeepFaceLive within milliseconds.
+Frames will appear in AlterCast within milliseconds.
 
 ### LAN Access
 

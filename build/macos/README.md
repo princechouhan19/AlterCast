@@ -1,10 +1,10 @@
-# DeepFaceLive on macOS (CPU-only)
+# AlterCast on macOS (CPU-only)
 
 Two ways to run Linux locally: **Lima VM** (recommended for day-to-day dev) or **Docker**. See [`../linux/README.md`](../linux/README.md) for general notes.
 
 ## Ubuntu VM (Lima) — recommended for local testing
 
-Persistent Ubuntu 22.04 VM with the repo mounted at `/work/DeepFaceLive`. Install system and Python deps **once**; then `git pull` and re-run — no Docker image rebuild.
+Persistent Ubuntu 22.04 VM with the repo mounted at `/work/AlterCast`. Install system and Python deps **once**; then `git pull` and re-run — no Docker image rebuild.
 
 **Prerequisites**
 
@@ -22,7 +22,7 @@ Persistent Ubuntu 22.04 VM with the repo mounted at `/work/DeepFaceLive`. Instal
 
 ```bash
 ./build/macos/vm-shell.sh          # optional: git pull, edit, debug
-cd /work/DeepFaceLive && git pull
+cd /work/AlterCast && git pull
 ./build/macos/vm-start.sh -s       # -s skips limactl start if VM already up
 ```
 
@@ -38,12 +38,12 @@ UDP ports `1234` / `18766` are forwarded in [`vm/lima.yaml`](vm/lima.yaml). For 
 
 
 
-Destroy the VM: `limactl delete deepfacelive`
+Destroy the VM: `limactl delete altercast`
 
 If the first run used an older `lima.yaml` (`protocol` warning or missing repo), recreate once:
 
 ```bash
-limactl delete deepfacelive
+limactl delete altercast
 ./build/macos/vm-start.sh
 ```
 

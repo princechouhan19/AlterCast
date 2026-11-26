@@ -573,13 +573,13 @@ class Localization:
                 'de-DE' : 'Webapp-URL'},
 
     'QCameraSource.help.webrtc_url':{
-                'en-US' : 'Open this URL in your browser to stream your camera to DeepFaceLive via WebRTC.',
-                'ru-RU' : 'Откройте этот URL в браузере, чтобы транслировать камеру в DeepFaceLive через WebRTC.',
-                'zh-CN' : '在浏览器中打开此 URL，通过 WebRTC 将摄像头流式传输到 DeepFaceLive。',
-                'es-ES' : 'Abra esta URL en su navegador para transmitir su cámara a DeepFaceLive vía WebRTC.',
-                'it-IT' : 'Apri questo URL nel browser per trasmettere la telecamera a DeepFaceLive tramite WebRTC.',
-                'ja-JP' : 'このURLをブラウザで開き、WebRTC経由でカメラをDeepFaceLiveにストリーミングします。',
-                'de-DE' : 'Öffnen Sie diese URL im Browser, um Ihre Kamera per WebRTC an DeepFaceLive zu streamen.'},
+                'en-US' : 'Open this URL in your browser to stream your camera to AlterCast via WebRTC.',
+                'ru-RU' : 'Откройте этот URL в браузере, чтобы транслировать камеру в AlterCast через WebRTC.',
+                'zh-CN' : '在浏览器中打开此 URL，通过 WebRTC 将摄像头流式传输到 AlterCast。',
+                'es-ES' : 'Abra esta URL en su navegador para transmitir su cámara a AlterCast vía WebRTC.',
+                'it-IT' : 'Apri questo URL nel browser per trasmettere la telecamera a AlterCast tramite WebRTC.',
+                'ja-JP' : 'このURLをブラウザで開き、WebRTC経由でカメラをAlterCastにストリーミングします。',
+                'de-DE' : 'Öffnen Sie diese URL im Browser, um Ihre Kamera per WebRTC an AlterCast zu streamen.'},
 
     'QCameraSource.waiting_for_browser':{
                 'en-US' : 'Waiting for browser connection…',

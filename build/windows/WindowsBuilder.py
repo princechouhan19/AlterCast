@@ -463,7 +463,7 @@ pause
 """)
 
 
-def build_deepfacelive_windows(release_dir, cache_dir, python_ver='3.8.10', backend='cuda'):
+def build_altercast_windows(release_dir, cache_dir, python_ver='3.8.10', backend='cuda'):
 
     builder = WindowsFolderBuilder(release_path=Path(release_dir),
                                    cache_path=Path(cache_dir),
@@ -514,11 +514,11 @@ def build_deepfacelive_windows(release_dir, cache_dir, python_ver='3.8.10', back
             print (f'Copying {target}')
             shutil.copy (str(file), str(target) )
             
-    deepfacelive_path = builder.get_internal_path() / 'DeepFaceLive'
+    altercast_path = builder.get_internal_path() / 'AlterCast'
 
-    print('Copying DeepFaceLive repository.')
-    builder.copyfiletree(Path(__file__).parent.parent.parent, deepfacelive_path)
-    builder.rmdir_in_all_subdirs(deepfacelive_path, '.git')
+    print('Copying AlterCast repository.')
+    builder.copyfiletree(Path(__file__).parent.parent.parent, altercast_path)
+    builder.rmdir_in_all_subdirs(altercast_path, '.git')
 
     release_path = builder.get_release_path()
     userdata_path = release_path / 'userdata'
@@ -534,24 +534,29 @@ def build_deepfacelive_windows(release_dir, cache_dir, python_ver='3.8.10', back
     shutil.copytree( str(Path(__file__).parent.parent / 'animatables'), str(userdata_path / 'animatables') )
 
     if backend == 'cuda':
-        builder.create_run_python_script('DeepFaceLive.bat', 'DeepFaceLive\\main.py', 'run DeepFaceLive --userdata-dir="%~dp0userdata"')
+        builder.create_run_python_script('AlterCast.bat', 'AlterCast\\main.py', 'run AlterCast --userdata-dir="%~dp0userdata"')
+        builder.create_run_python_script('DeepFaceLive.bat', 'AlterCast\\main.py', 'run AlterCast --userdata-dir="%~dp0userdata"')
     elif backend == 'directml':
-        builder.create_run_python_script('DeepFaceLive.bat', 'DeepFaceLive\\main.py', 'run DeepFaceLive --userdata-dir="%~dp0userdata" --no-cuda')
+        builder.create_run_python_script('AlterCast.bat', 'AlterCast\\main.py', 'run AlterCast --userdata-dir="%~dp0userdata" --no-cuda')
+        builder.create_run_python_script('DeepFaceLive.bat', 'AlterCast\\main.py', 'run AlterCast --userdata-dir="%~dp0userdata" --no-cuda')
 
-    builder.create_internal_run_python_script('build DeepFaceLive NVIDIA.bat',    'DeepFaceLive\\build\\windows\\WindowsBuilder.py', '--build-type dfl-windows --release-dir Builds\DeepFaceLive_NVIDIA --cache-dir _cache --backend cuda')
-    builder.create_internal_run_python_script('build DeepFaceLive DirectX12.bat', 'DeepFaceLive\\build\\windows\\WindowsBuilder.py', '--build-type dfl-windows --release-dir Builds\DeepFaceLive_DirectX12 --cache-dir _cache --backend directml')
+    builder.create_internal_run_python_script('build AlterCast NVIDIA.bat',    'AlterCast\\build\\windows\\WindowsBuilder.py', '--build-type altercast-windows --release-dir Builds\\AlterCast_NVIDIA --cache-dir _cache --backend cuda')
+    builder.create_internal_run_python_script('build AlterCast DirectX12.bat', 'AlterCast\\build\\windows\\WindowsBuilder.py', '--build-type altercast-windows --release-dir Builds\\AlterCast_DirectX12 --cache-dir _cache --backend directml')
 
-    builder.run_python('main.py dev merge_large_files --delete-parts', cwd=deepfacelive_path)
+    builder.run_python('main.py dev merge_large_files --delete-parts', cwd=altercast_path)
     
-    builder.install_vscode(project_internal_dir='DeepFaceLive')
+    builder.install_vscode(project_internal_dir='AlterCast')
     
     builder.cleanup()
 
     if backend == 'cuda':
-        build_name = f'DeepFaceLive_NVIDIA_build_{datetime.now().strftime("%m_%d_%Y")}'
+        build_name = f'AlterCast_NVIDIA_build_{datetime.now().strftime("%m_%d_%Y")}'
     elif backend == 'directml':
-        build_name = f'DeepFaceLive_DirectX12_build_{datetime.now().strftime("%m_%d_%Y")}'
+        build_name = f'AlterCast_DirectX12_build_{datetime.now().strftime("%m_%d_%Y")}'
     builder.pack_sfx_release(build_name)
+
+# Backward compatibility alias
+build_deepfacelive_windows = build_altercast_windows
 
 class fixPathAction(argparse.Action):
     def __call__(self, parser, namespace, values, option_string=None):
@@ -560,7 +565,7 @@ class fixPathAction(argparse.Action):
 
 if __name__ == '__main__':
     p = argparse.ArgumentParser()
-    p.add_argument('--build-type', required=True, choices=['dfl-windows'])
+    p.add_argument('--build-type', required=True, choices=['altercast-windows', 'dfl-windows'])
     p.add_argument('--release-dir', action=fixPathAction, default=None)
     p.add_argument('--cache-dir', action=fixPathAction, default=None)
     p.add_argument('--python-ver', default="3.8.10")
@@ -568,8 +573,8 @@ if __name__ == '__main__':
 
     args = p.parse_args()
 
-    if args.build_type == 'dfl-windows':
-        build_deepfacelive_windows(release_dir=args.release_dir,
+    if args.build_type in ('altercast-windows', 'dfl-windows'):
+        build_altercast_windows(release_dir=args.release_dir,
                                    cache_dir=args.cache_dir,
                                    python_ver=args.python_ver,
                                    backend=args.backend)

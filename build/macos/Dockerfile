@@ -20,10 +20,10 @@ RUN --mount=type=cache,target=/root/.cache/pip \
     python -m pip install --upgrade pip && \
     python -m pip install -r /tmp/requirements-cpu.txt
 
-COPY . /app/DeepFaceLive
-WORKDIR /app/DeepFaceLive
+COPY . /app/AlterCast
+WORKDIR /app/AlterCast
 
-COPY build/macos/example.sh /app/DeepFaceLive/example.sh
-RUN chmod +x /app/DeepFaceLive/example.sh
+COPY build/macos/example.sh /app/AlterCast/example.sh
+RUN chmod +x /app/AlterCast/example.sh
 
 CMD ["./example.sh"]

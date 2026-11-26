@@ -1,12 +1,12 @@
 #!/bin/bash
 set -euo pipefail
 
-REPO="/app/DeepFaceLive"
+REPO="/app/AlterCast"
 cd "$REPO"
 
 TURN_USER="${DFL_TURN_USER:-dfl}"
 TURN_PASS="${DFL_TURN_PASSWORD:-dflturn}"
-TURN_REALM="${DFL_TURN_REALM:-deepfacelive}"
+TURN_REALM="${ALTERCAST_TURN_REALM:-${DFL_TURN_REALM:-altercast}}"
 CERT_DIR="/etc/coturn"
 mkdir -p "$CERT_DIR"
 
@@ -63,4 +63,4 @@ export DFL_STREAM_HTTP_PORT="${HTTP_PORT}"
 python -m services.stream_ingest &
 sleep 0.5
 
-exec python main.py run DeepFaceLive --userdata-dir /data/
+exec python main.py run AlterCast --userdata-dir /data/

@@ -17,7 +17,7 @@ It depends on how much your face fits the shape of the celebrity's face.
 
 It depends on how big the face in the frame, as well as the resolution of the model. The public models have a resolution of 224x224 to work on most PC configurations. For high face resolution, you need to train your own model. Public models are suitable for game streamers that have their face in a small window in the corner of the screen.
 
-## Can I play at the same time as DeepFaceLive is running?
+## Can I play at the same time as AlterCast is running?
 
 It depends on how powerful your computer and how demanding the game to resources. A multi-core processor and a separate graphics card for face replacement are recommended.
 
@@ -43,7 +43,7 @@ No you don't. There are public face models that can swap any face without traini
 
 ## I want to have more control when changing faces in a video. Will the new functionality be implemented?
 
-No. DeepFaceLive is designed for face swapping in streams. The ability to change faces in the videos - only for test purposes.
+No. AlterCast is designed for face swapping in streams. The ability to change faces in the videos - only for test purposes.
 
 </td></tr>
 <tr><td colspan=2 align="center">
@@ -93,7 +93,7 @@ Make a backup before every stage !
 
 6. random_warp:OFF, GAN 0.1 power, patch size 28, gan_dims:32. Train +700.000
 
-7. export the model in .dfm format for use in DeepFaceLive. You can also try ordering a deepfake model from someone in Discord or forum.
+7. export the model in .dfm format for use in AlterCast. You can also try ordering a deepfake model from someone in Discord or forum.
 
 </td></tr>
 <tr><td colspan=2 align="center">
@@ -172,15 +172,15 @@ You can train a model in 1 day on RTX 3090, sacrificing quality.
 
 ## I want to change some code and test the result on my local machine. What I need to do?
 
-There is ready-to-use VSCode editor inside DeepFaceLive folder located in
+There is ready-to-use VSCode editor inside AlterCast folder located in
 
 > _internal\vscode.bat
 
 All code changes will only affect the current folder.
 
-Also you can build a new and clean DeepFaceLive folder with the code from current folder using
+Also you can build a new and clean AlterCast folder with the code from current folder using
 
-> _internal\build DeepFaceLive.bat
+> _internal\build AlterCast.bat
 
 </td></tr>
 </table>

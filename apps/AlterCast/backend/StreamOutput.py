@@ -31,7 +31,7 @@ _InputRoute_names = {
 
 
 def _default_output_stream_udp_port() -> int:
-    v = os.environ.get('DFL_OUTPUT_STREAM_UDP_PORT')
+    v = os.environ.get('ALTERCAST_OUTPUT_STREAM_UDP_PORT') or os.environ.get('DFL_OUTPUT_STREAM_UDP_PORT')
     if v is None or len(str(v).strip()) == 0:
         return 1234
     try:
@@ -204,7 +204,7 @@ class StreamOutputWorker(BackendWorker):
 
         self.prev_frame_num = -1
 
-        self._wnd_name = 'DeepFaceLive output'
+        self._wnd_name = 'AlterCast output'
         self._wnd_showing = False
 
         self._streamer = FFMPEGStreamer()

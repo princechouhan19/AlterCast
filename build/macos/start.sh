@@ -38,10 +38,10 @@ mkdir -p "$DATA_FOLDER"
 xhost +localhost 2>/dev/null || xhost + 127.0.0.1 2>/dev/null || xhost + 2>/dev/null || true
 
 if [[ "$SKIP_BUILD" -eq 0 ]]; then
-    docker build -f "$SCRIPT_DIR/Dockerfile" -t deepfacelive-macos "$REPO_ROOT"
+    docker build -f "$SCRIPT_DIR/Dockerfile" -t altercast-macos "$REPO_ROOT"
 else
-    if ! docker image inspect deepfacelive-macos &>/dev/null; then
-        printf "No image 'deepfacelive-macos'. Run without -s once.\n" >&2
+    if ! docker image inspect altercast-macos &>/dev/null; then
+        printf "No image 'altercast-macos'. Run without -s once.\n" >&2
         exit 1
     fi
 fi
@@ -73,4 +73,4 @@ docker run --ipc=host \
     -v /tmp/.X11-unix:/tmp/.X11-unix \
     -v "$DATA_FOLDER:/data/" \
     $CAM0 $CAM1 $CAM2 $CAM3 \
-    --rm -it deepfacelive-macos
+    --rm -it altercast-macos

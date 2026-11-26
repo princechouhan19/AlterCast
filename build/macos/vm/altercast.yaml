@@ -1,4 +1,4 @@
-# Lima VM configuration for DeepFaceLive
+# Lima VM configuration for AlterCast
 # Automatically generated from template during startup
 
 # OS Image: Ubuntu 22.04 LTS (Jammy Jellyfish)
@@ -18,9 +18,9 @@ mounts:
   # Mount home directory so data folders under home are accessible at the identical path
   - location: "~"
     writable: true
-  # Mount the DeepFaceLive repository root to a predictable guest path
-  - location: "/Users/mac/Dev/projects/DeepFaceLive"
-    mountPoint: "/work/DeepFaceLive"
+  # Mount the AlterCast repository root to a predictable guest path
+  - location: "/Users/mac/Dev/projects/AlterCast"
+    mountPoint: "/work/AlterCast"
     writable: true
 
 # Port-forwarding configuration (exposes all ports to 0.0.0.0 for network testing/OBS/phones)
@@ -49,7 +49,7 @@ portForwards:
   - guestPort: 9090
     hostIP: "0.0.0.0"
     proto: "tcp"
-  # Provisioning script to install all operating system packages required by PyQt6 and DeepFaceLive
+  # Provisioning script to install all operating system packages required by PyQt6 and AlterCast
 provision:
   - mode: system
     script: |

@@ -5,7 +5,7 @@
 # Setup for streaming
 
 
-DeepFaceLive only provides a video window of the replaced face. Since the face must be processed, this takes time, so the video window shows the stream with some delay.
+AlterCast only provides a video window of the replaced face. Since the face must be processed, this takes time, so the video window shows the stream with some delay.
 
 So, what do we need for streaming?
 
@@ -28,7 +28,7 @@ Below, one of the solutions.
 </td></tr>
 <tr><td colspan=2 align="center">
 
-### choose **_DeepFaceLive output_** window
+### choose **_AlterCast output_** window
 
 <img src="choose_dflive_output_window.jpg"></img>
 

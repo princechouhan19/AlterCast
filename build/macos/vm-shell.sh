@@ -1,7 +1,7 @@
 #!/bin/bash
 # ==============================================================================
-# DeepFaceLive - macOS Lima VM Shell Access Script
-# Instantly drops the developer into the Ubuntu guest VM at /work/DeepFaceLive.
+# AlterCast - macOS Lima VM Shell Access Script
+# Instantly drops the developer into the Ubuntu guest VM at /work/AlterCast.
 # ==============================================================================
 set -euo pipefail
 
@@ -13,14 +13,14 @@ if ! command -v limactl &>/dev/null; then
 fi
 
 # Check if the VM is running
-VM_STATUS=$(limactl list deepfacelive --format '{{.Status}}' 2>/dev/null || echo "")
+VM_STATUS=$(limactl list altercast --format '{{.Status}}' 2>/dev/null || echo "")
 
 if [[ "$VM_STATUS" != "Running" ]]; then
-    printf "\033[0;33mWarning: Lima VM 'deepfacelive' is not running (status: '%s'). Starting it...\033[0m\n" "$VM_STATUS"
-    limactl start deepfacelive
+    printf "\033[0;33mWarning: Lima VM 'altercast' is not running (status: '%s'). Starting it...\033[0m\n" "$VM_STATUS"
+    limactl start altercast
 fi
 
-printf "\033[0;32mEntering Lima VM 'deepfacelive' at /work/DeepFaceLive. Type 'exit' to return to macOS.\033[0m\n\n"
+printf "\033[0;32mEntering Lima VM 'altercast' at /work/AlterCast. Type 'exit' to return to macOS.\033[0m\n\n"
 
 # Shell into the VM and automatically change directory to the mounted repository root
-limactl shell deepfacelive bash -c "cd /work/DeepFaceLive && exec bash"
+limactl shell altercast bash -c "cd /work/AlterCast && exec bash"
